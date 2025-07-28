@@ -1,0 +1,20 @@
+{
+	"$schema": "https://biomejs.dev/schemas/1.8.3/schema.json",
+	"extends": ["../biome.json"],
+	"files": {
+		"ignore": ["**/.turbo", "**/public", "**/dist", "**/drizzle/meta"]
+	},
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"recommended": true,
+			"suspicious": {
+				"noExplicitAny": "warn"
+			},
+			"correctness": {
+				"useImportExtensions": "error"
+			}
+		},
+		"ignore": ["**/public"]
+	}
+}

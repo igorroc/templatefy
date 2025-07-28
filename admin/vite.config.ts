@@ -1,0 +1,53 @@
+import path from "node:path";
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+import vitePluginBundleObfuscator from "vite-plugin-bundle-obfuscator";
+
+// https://vitejs.dev/config/
+export default defineConfig({
+	base: "/admin/",
+	plugins: [
+		react(),
+		tailwindcss(),
+		vitePluginBundleObfuscator({
+			enable: true,
+			threadPool: true,
+			autoExcludeNodeModules: true,
+			options: {
+				compact: true,
+				simplify: true,
+				numbersToExpressions: true,
+				controlFlowFlattening: true,
+				deadCodeInjection: true,
+				renameGlobals: true,
+				selfDefending: true,
+				debugProtection: true,
+				debugProtectionInterval: 100,
+				deadCodeInjectionThreshold: 1,
+			},
+		}),
+	],
+	server: {
+		proxy: {
+			"/api": {
+				target: "http://localhost:3000",
+				changeOrigin: true,
+			},
+		},
+		port: 5174,
+	},
+	resolve: {
+		alias: {
+			"@": path.resolve(__dirname, "./src"),
+			"@shared": path.resolve(__dirname, "../shared/src"),
+		},
+	},
+	optimizeDeps: {
+		include: ["@templatefy/shared"],
+	},
+	esbuild: {
+		include: /\.(tsx?|jsx?)$/,
+	},
+	cacheDir: "../node_modules/.vite",
+});

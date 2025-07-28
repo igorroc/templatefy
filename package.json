@@ -1,0 +1,29 @@
+{
+	"name": "templatefy",
+	"workspaces": ["admin", "client", "server", "shared"],
+	"scripts": {
+		"turbo:update": "bunx @turbo/codemod@latest update",
+		"dev": "turbo run dev",
+		"build": "turbo run build && bun run build:copy",
+		"build:copy": "cpx \"./server/dist/**/*\" ./dist --clean",
+		"ci": "turbo run ci",
+		"format": "turbo run format",
+		"format:write": "turbo run format:write",
+		"lint": "turbo run lint",
+		"lint:write": "turbo run lint:write",
+		"check": "turbo run check",
+		"check:write": "turbo run check:write",
+		"fix": "turbo run fix",
+		"fix:unsafe": "turbo run fix:unsafe"
+	},
+	"dependencies": {
+		"turbo": "^2.5.5"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^1.9.4",
+		"cpx2": "^8.0.0",
+		"cross-env": "^10.0.0"
+	},
+	"trustedDependencies": ["@biomejs/biome"],
+	"packageManager": "bun@1.2.19"
+}
