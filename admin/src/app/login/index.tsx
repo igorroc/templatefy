@@ -2,13 +2,21 @@ import { AuthForm } from "@/components/forms/auth-form.tsx";
 import type { TAuthLogin } from "@templatefy/server";
 import { auth } from "@templatefy/shared";
 import { GalleryVerticalEnd } from "lucide-react";
+import { toast } from "sonner";
 
 export function Login() {
 	async function handleLogin(data: TAuthLogin) {
-		await auth.signIn.email({
+		const response = await auth.signIn.email({
 			email: data.email,
 			password: data.password,
 		});
+
+		if (response.error) {
+			toast.error(response.error.message);
+			return;
+		}
+
+		toast.success(`Logged successfully as ${response.data?.user?.name}!`);
 	}
 
 	return (
