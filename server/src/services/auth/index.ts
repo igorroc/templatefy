@@ -11,6 +11,7 @@ import {
 	haveIBeenPwned,
 	oneTimeToken,
 	twoFactor,
+	organization
 } from "better-auth/plugins";
 
 export const auth = betterAuth({
@@ -41,6 +42,7 @@ export const auth = betterAuth({
 					}),
 				]
 			: []),
+		organization()
 	],
 	trustedOrigins: [env.ORIGIN, env.SPA_CLIENT_ORIGIN, env.SPA_ADMIN_ORIGIN],
 	secret: env.AUTH_SECRET,
