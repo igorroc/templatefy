@@ -32,6 +32,7 @@ export const auth = betterAuth({
 				console.log({ email, otp, type });
 			},
 		}),
+		organization(),
 		oneTimeToken(),
 		haveIBeenPwned(),
 		...(isProduction
@@ -42,7 +43,6 @@ export const auth = betterAuth({
 					}),
 				]
 			: []),
-		organization()
 	],
 	trustedOrigins: [env.ORIGIN, env.SPA_CLIENT_ORIGIN, env.SPA_ADMIN_ORIGIN],
 	secret: env.AUTH_SECRET,
