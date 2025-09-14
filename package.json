@@ -2,8 +2,9 @@
 	"name": "templatefy",
 	"workspaces": ["admin", "client", "server", "shared"],
 	"scripts": {
-		"turbo:update": "bunx @turbo/codemod@latest update",
-		"dev": "turbo run dev",
+		"turbo:update": "bunx --bun @turbo/codemod@latest update",
+		"dev": "bun run docker:dev && turbo run dev",
+		"docker:dev": "docker compose -f docker-compose.dev.yml up -d --build",
 		"build": "turbo run build && bun run build:copy",
 		"build:copy": "cpx \"./server/dist/**/*\" ./dist --clean",
 		"ci": "turbo run ci",
@@ -17,7 +18,7 @@
 		"fix:unsafe": "turbo run fix:unsafe"
 	},
 	"dependencies": {
-		"turbo": "^2.5.5"
+		"turbo": "^2.5.6"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^1.9.4",

@@ -1,28 +1,22 @@
 {
 	"compilerOptions": {
-		"lib": ["ESNext", "DOM"],
-		"target": "ESNext",
+		"allowImportingTsExtensions": true,
+		"baseUrl": ".",
+		"lib": ["ESNext"],
 		"module": "ESNext",
 		"moduleDetection": "force",
-		"jsx": "react-jsx",
-		"allowJs": true,
-
 		"moduleResolution": "bundler",
-		"allowImportingTsExtensions": true,
-		"verbatimModuleSyntax": true,
 		"noEmit": true,
-
-		"strict": true,
-		"skipLibCheck": true,
 		"noFallthroughCasesInSwitch": true,
-
+		"noPropertyAccessFromIndexSignature": true,
 		"noUnusedLocals": false,
 		"noUnusedParameters": false,
-		"noPropertyAccessFromIndexSignature": false,
-
-		"baseUrl": ".",
 		"paths": {
 			"@server/*": ["./src/*"]
-		}
+		},
+		"skipLibCheck": true,
+		"strict": true,
+		"target": "ESNext",
+		"verbatimModuleSyntax": true
 	}
 }
