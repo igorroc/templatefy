@@ -1,0 +1,39 @@
+version: "3.9"
+
+name: templatefy
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: templatefy_db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: templatefy
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7.4.2-alpine
+    container_name: templatefy_redis
+    ports:
+      - "6379:6379"
+    command: ["redis-server"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  db_data:
+  redis_data:
