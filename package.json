@@ -21,7 +21,7 @@
 		"turbo": "^2.5.6"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^1.9.4",
+		"@biomejs/biome": "^2.2.4",
 		"cpx2": "^8.0.0",
 		"cross-env": "^10.0.0"
 	},
