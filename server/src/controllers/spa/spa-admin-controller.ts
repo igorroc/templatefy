@@ -10,6 +10,7 @@ export const SpaAdminController = new Elysia({
 	.use(
 		staticPlugin({
 			prefix: "/",
+			assets: "public/admin",
 			alwaysStatic: true,
 		}),
 	)
