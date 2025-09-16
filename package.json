@@ -26,5 +26,5 @@
 		"cross-env": "^10.0.0"
 	},
 	"trustedDependencies": ["@biomejs/biome"],
-	"packageManager": "bun@1.2.19"
+	"packageManager": "bun@1.2.22"
 }

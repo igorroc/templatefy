@@ -14,7 +14,8 @@
 		"noUnusedLocals": false,
 		"noUnusedParameters": false,
 		"paths": {
-			"@shared/*": ["./src/*"]
+			"@shared/*": ["./src/*"],
+			"@server/*": ["../server/src/*"]
 		},
 		"resolveJsonModule": true,
 		"skipLibCheck": true,
