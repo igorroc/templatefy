@@ -58,7 +58,7 @@ templatefy/
 
 ### Pré-requisitos
 
-- [Bun](https://bun.sh/) >= 1.2.19
+- [Bun](https://bun.sh/) >= 1.2.22
 - [Docker](https://www.docker.com/) e Docker Compose
 - [PostgreSQL](https://www.postgresql.org/) (via Docker)
 
