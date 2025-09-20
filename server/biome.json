@@ -1,20 +1,25 @@
 {
 	"$schema": "https://biomejs.dev/schemas/2.2.4/schema.json",
-	"extends": ["../biome.json"],
+	"root": false,
+	"extends": "//",
 	"files": {
-		"ignore": ["**/.turbo", "**/public", "**/dist", "**/drizzle/meta"]
+		"includes": ["**", "!**/.turbo", "!**/public", "!**/dist", "!**/drizzle/meta"],
+		"ignoreUnknown": true
 	},
 	"linter": {
 		"enabled": true,
 		"rules": {
 			"recommended": true,
 			"suspicious": {
-				"noExplicitAny": "warn"
+				"noExplicitAny": "off"
 			},
 			"correctness": {
 				"useImportExtensions": "error"
+			},
+			"performance": {
+				"noAccumulatingSpread": "warn"
 			}
 		},
-		"ignore": ["**/public"]
+		"includes": ["src/*", "scripts/*"]
 	}
 }

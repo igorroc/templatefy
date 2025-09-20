@@ -3,6 +3,7 @@ node_modules
 .turbo
 
 .idea
-.vscode
+.vscode/*
+!.vscode/settings.json
 
 dist

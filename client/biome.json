@@ -1,8 +1,10 @@
 {
 	"$schema": "https://biomejs.dev/schemas/2.2.4/schema.json",
-	"extends": ["../biome.json"],
+	"root": false,
+	"extends": "//",
 	"files": {
-		"ignore": ["**/.turbo", "**/node_modules", "**/dist"]
+		"includes": ["**", "!**/.turbo", "!**/node_modules", "!**/dist"],
+		"ignoreUnknown": true
 	},
 	"linter": {
 		"enabled": true,
@@ -11,11 +13,10 @@
 			"complexity": {
 				"noBannedTypes": "error",
 				"noExtraBooleanCast": "error",
-				"noMultipleSpacesInRegularExpressionLiterals": "error",
 				"noUselessCatch": "error",
 				"noUselessThisAlias": "error",
 				"noUselessTypeConstraint": "error",
-				"noWith": "error"
+				"noAdjacentSpacesInRegex": "error"
 			},
 			"correctness": {
 				"noConstAssign": "error",
@@ -25,7 +26,6 @@
 				"noGlobalObjectCalls": "error",
 				"noInnerDeclarations": "error",
 				"noInvalidConstructorSuper": "error",
-				"noNewSymbol": "error",
 				"noNonoctalDecimalEscape": "error",
 				"noPrecisionLoss": "error",
 				"noSelfAssign": "error",
@@ -38,17 +38,14 @@
 				"noUnsafeOptionalChaining": "error",
 				"noUnusedLabels": "error",
 				"noUnusedVariables": "error",
-				"useArrayLiterals": "off",
 				"useExhaustiveDependencies": "warn",
 				"useHookAtTopLevel": "error",
 				"useIsNan": "error",
 				"useValidForDirection": "error",
 				"useYield": "error",
-				"useImportExtensions": "error"
-			},
-			"style": {
-				"noNamespace": "error",
-				"useAsConstAssertion": "error"
+				"useImportExtensions": "error",
+				"useValidTypeof": "error",
+				"noInvalidBuiltinInstantiation": "error"
 			},
 			"suspicious": {
 				"noAssignInExpressions": "error",
@@ -77,10 +74,18 @@
 				"noUnsafeDeclarationMerging": "error",
 				"noUnsafeNegation": "error",
 				"useGetterReturn": "error",
-				"useValidTypeof": "error"
+				"noWith": "error"
+			},
+			"style": {
+				"noNamespace": "error",
+				"useAsConstAssertion": "error",
+				"useArrayLiterals": "off"
+			},
+			"a11y": {
+				"noStaticElementInteractions": "off"
 			}
 		},
-		"ignore": ["**/dist"]
+		"includes": ["src/*", "scripts/*"]
 	},
 	"css": {
 		"formatter": {

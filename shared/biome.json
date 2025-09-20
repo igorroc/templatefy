@@ -1,8 +1,9 @@
 {
+	"root": false,
 	"$schema": "https://biomejs.dev/schemas/2.2.4/schema.json",
-	"extends": ["../biome.json"],
+	"extends": "//",
 	"files": {
-		"ignore": ["**/.turbo", "**/node_modules", "**/src/components/ui"]
+		"includes": ["**", "!**/.turbo", "!**/node_modules", "!**/src/components/ui"]
 	},
 	"linter": {
 		"enabled": true,
@@ -11,11 +12,10 @@
 			"complexity": {
 				"noBannedTypes": "error",
 				"noExtraBooleanCast": "error",
-				"noMultipleSpacesInRegularExpressionLiterals": "error",
 				"noUselessCatch": "error",
 				"noUselessThisAlias": "error",
 				"noUselessTypeConstraint": "error",
-				"noWith": "error"
+				"noAdjacentSpacesInRegex": "error"
 			},
 			"correctness": {
 				"noConstAssign": "error",
@@ -25,7 +25,6 @@
 				"noGlobalObjectCalls": "error",
 				"noInnerDeclarations": "error",
 				"noInvalidConstructorSuper": "error",
-				"noNewSymbol": "error",
 				"noNonoctalDecimalEscape": "error",
 				"noPrecisionLoss": "error",
 				"noSelfAssign": "error",
@@ -38,13 +37,14 @@
 				"noUnsafeOptionalChaining": "error",
 				"noUnusedLabels": "error",
 				"noUnusedVariables": "error",
-				"useArrayLiterals": "off",
 				"useExhaustiveDependencies": "warn",
 				"useHookAtTopLevel": "error",
 				"useIsNan": "error",
 				"useValidForDirection": "error",
 				"useYield": "error",
-				"useImportExtensions": "error"
+				"useImportExtensions": "error",
+				"noInvalidBuiltinInstantiation": "error",
+				"useValidTypeof": "error"
 			},
 			"suspicious": {
 				"noAssignInExpressions": "error",
@@ -73,10 +73,16 @@
 				"noUnsafeDeclarationMerging": "error",
 				"noUnsafeNegation": "error",
 				"useGetterReturn": "error",
-				"useValidTypeof": "error"
+				"noWith": "error"
+			},
+			"style": {
+				"useArrayLiterals": "off"
+			},
+			"a11y": {
+				"noStaticElementInteractions": "off"
 			}
 		},
-		"ignore": ["**/src/components/ui"]
+		"includes": ["**", "!**/src/components/ui", "!**/src/index.css"]
 	},
 	"css": {
 		"formatter": {

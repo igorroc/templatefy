@@ -1,8 +1,6 @@
 {
 	"$schema": "https://biomejs.dev/schemas/2.2.4/schema.json",
-	"files": {
-		"ignore": ["**/.turbo", "**/dist"]
-	},
+	"root": true,
 	"linter": {
 		"enabled": true,
 		"rules": {
@@ -10,8 +8,14 @@
 		}
 	},
 	"formatter": {
-		"lineWidth": 120,
-		"indentStyle": "space",
-		"indentWidth": 6
+		"lineWidth": 90,
+		"indentStyle": "tab",
+		"indentWidth": 4
+	},
+	"vcs": {
+		"enabled": true,
+		"clientKind": "git",
+		"useIgnoreFile": true,
+		"defaultBranch": "main"
 	}
 }

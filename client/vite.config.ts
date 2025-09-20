@@ -1,5 +1,6 @@
 import path from "node:path";
 import tailwindcss from "@tailwindcss/vite";
+import legacy from "@vitejs/plugin-legacy";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import vitePluginBundleObfuscator from "vite-plugin-bundle-obfuscator";
@@ -9,8 +10,11 @@ export default defineConfig({
 	plugins: [
 		react(),
 		tailwindcss(),
+		legacy({
+			targets: ["defaults", "not IE 11"],
+		}),
 		vitePluginBundleObfuscator({
-			enable: true,
+			enable: false,
 			threadPool: true,
 			autoExcludeNodeModules: true,
 			options: {
@@ -38,9 +42,10 @@ export default defineConfig({
 			"@server": path.resolve(__dirname, "../server/src"),
 			"@shared": path.resolve(__dirname, "../shared/src"),
 		},
+		preserveSymlinks: true,
 	},
 	optimizeDeps: {
-		include: ["@templatefy/shared"],
+		include: ["@payconductor/shared"],
 	},
 	esbuild: {
 		include: /\.(tsx?|jsx?)$/,
