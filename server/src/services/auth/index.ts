@@ -34,10 +34,10 @@ export const auth = betterAuth({
             },
         }),
         organization(),
+        oneTimeToken(),
         ...(isProduction
             ? [haveIBeenPwned()]
             : []),
-        haveIBeenPwned(),
         ...(isProduction
             ? [
                 captcha({
