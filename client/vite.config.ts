@@ -45,7 +45,7 @@ export default defineConfig({
 		preserveSymlinks: true,
 	},
 	optimizeDeps: {
-		include: ["@payconductor/shared"],
+		include: ["@templatefy/shared"],
 	},
 	esbuild: {
 		include: /\.(tsx?|jsx?)$/,
