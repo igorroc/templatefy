@@ -1,6 +1,6 @@
+import { createBrowserRouter } from "react-router";
 import { Login } from "@/app/login";
 import { Register } from "@/app/register";
-import { createBrowserRouter } from "react-router";
 
 export const router = createBrowserRouter([
 	{

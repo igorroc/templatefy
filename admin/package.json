@@ -41,5 +41,7 @@
 		"vite": "^7.1.5",
 		"vite-plugin-bundle-obfuscator": "^1.8.0"
 	},
-	"trustedDependencies": ["@biomejs/biome"]
+	"trustedDependencies": [
+		"@biomejs/biome"
+	]
 }

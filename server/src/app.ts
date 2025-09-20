@@ -1,9 +1,8 @@
+import serverTiming from "@elysiajs/server-timing";
+import { SQLI } from "@server/security/sqli.ts";
 import { logger } from "@tqman/nice-logger";
 import { Elysia } from "elysia";
 import pc from "picocolors";
-
-import serverTiming from "@elysiajs/server-timing";
-import { SQLI } from "@server/security/sqli.ts";
 import { Controllers } from "./controllers/index.ts";
 import { env } from "./env.ts";
 import { Jobs } from "./jobs/index.ts";

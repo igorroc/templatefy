@@ -6,8 +6,7 @@ export const fileRoute = new Elysia({ prefix: "/file" })
 	.decorate("storageService", new StorageService())
 	.post(
 		"/",
-		async ({ body, storageService }) =>
-			storageService.uploadFile(body.file, "FILE"),
+		async ({ body, storageService }) => storageService.uploadFile(body.file, "FILE"),
 		{
 			type: "multipart/form-data",
 			body: fileModel,

@@ -1,8 +1,8 @@
-import { AuthForm } from "@/components/forms/auth-form.tsx";
 import type { TAuthLogin } from "@templatefy/server";
 import { auth } from "@templatefy/shared";
 import { GalleryVerticalEnd } from "lucide-react";
 import { toast } from "sonner";
+import { AuthForm } from "@/components/forms/auth-form.tsx";
 
 export function Login() {
 	async function handleLogin(data: TAuthLogin) {

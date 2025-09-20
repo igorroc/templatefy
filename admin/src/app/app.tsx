@@ -1,8 +1,7 @@
-import { router } from "@/app/routes.tsx";
-import { Toaster } from "@templatefy/shared";
-import { ThemeProvider } from "@templatefy/shared";
+import { ThemeProvider, Toaster } from "@templatefy/shared";
 import { StrictMode } from "react";
 import { RouterProvider } from "react-router";
+import { router } from "@/app/routes.tsx";
 
 export function App() {
 	return (

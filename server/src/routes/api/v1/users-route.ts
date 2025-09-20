@@ -1,8 +1,7 @@
-import Elysia, { t } from "elysia";
-
 import { db } from "@server/db";
 import { UserInsertSchema } from "@server/db/models";
 import { users } from "@server/db/schemas/auth-schema.ts";
+import Elysia, { t } from "elysia";
 
 const createUser = t.Omit(UserInsertSchema, ["id", "updatedAt", "createdAt"]);
 const updateUser = t.Partial(createUser);

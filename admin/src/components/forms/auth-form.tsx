@@ -1,10 +1,6 @@
-import { cn } from "@templatefy/shared";
-import { Button } from "@templatefy/shared";
-import { Input } from "@templatefy/shared";
-import { Label } from "@templatefy/shared";
-
 import { typeboxResolver } from "@hookform/resolvers/typebox";
-import { type TAuthLogin, authLoginModel } from "@templatefy/server";
+import { authLoginModel, type TAuthLogin } from "@templatefy/server";
+import { Button, cn, Input, Label } from "@templatefy/shared";
 import type { ComponentProps } from "react";
 import { useForm } from "react-hook-form";
 

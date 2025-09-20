@@ -1,8 +1,7 @@
 import * as path from "node:path";
+import { db } from "@server/db/index.ts";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import pc from "picocolors";
-
-import { db } from "@server/db/index.ts";
 
 export async function runMigrate(startTime: number, version: string) {
 	const duration = performance.now() - startTime;

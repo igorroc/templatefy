@@ -1,6 +1,6 @@
 import staticPlugin from "@elysiajs/static";
 import { Elysia, file } from "elysia";
-import {cacheControl, CacheControl} from "elysiajs-cdn-cache";
+import { CacheControl, cacheControl } from "elysiajs-cdn-cache";
 
 export const SpaClientController = new Elysia({
 	name: "spa-client-controller",

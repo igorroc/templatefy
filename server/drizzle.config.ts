@@ -1,6 +1,5 @@
-import { defineConfig } from "drizzle-kit";
-
 import { env } from "@server/env";
+import { defineConfig } from "drizzle-kit";
 
 export default defineConfig({
 	dbCredentials: {

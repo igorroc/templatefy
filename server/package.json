@@ -68,7 +68,9 @@
 		"drizzle-kit": "^0.31.1",
 		"typescript": "^5.8.3"
 	},
-	"trustedDependencies": ["@biomejs/biome"],
+	"trustedDependencies": [
+		"@biomejs/biome"
+	],
 	"exports": {
 		".": "./src/_exports.ts"
 	}
