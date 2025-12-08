@@ -1,30 +1,40 @@
 {
-	"name": "templatefy",
-	"workspaces": ["admin", "client", "server", "shared"],
-	"scripts": {
-		"turbo:update": "bunx --bun @turbo/codemod@latest update",
-		"dev": "bun run docker:dev && turbo run dev",
-		"docker:dev": "docker compose -f docker-compose.dev.yml up -d --build",
-		"build": "turbo run build && bun run build:copy",
-		"build:copy": "cpx \"./server/dist/**/*\" ./dist --clean",
-		"ci": "turbo run ci",
-		"format": "turbo run format",
-		"format:write": "turbo run format:write",
-		"lint": "turbo run lint",
-		"lint:write": "turbo run lint:write",
-		"check": "turbo run check",
-		"check:write": "turbo run check:write",
-		"fix": "turbo run fix",
-		"fix:unsafe": "turbo run fix:unsafe"
-	},
-	"dependencies": {
-		"turbo": "^2.5.6"
-	},
-	"devDependencies": {
-		"@biomejs/biome": "^2.2.4",
-		"cpx2": "^8.0.0",
-		"cross-env": "^10.0.0"
-	},
-	"trustedDependencies": ["@biomejs/biome"],
-	"packageManager": "bun@1.2.22"
+  "name": "templatefy",
+  "private": true,
+  "workspaces": [
+    "admin",
+    "client",
+    "server",
+    "shared"
+  ],
+  "scripts": {
+    "build": "turbo run build && bun run build:copy",
+    "build:copy": "cpx \"./server/dist/**/*\" ./dist --clean",
+    "ci": "turbo run ci",
+    "ci:fix": "turbo run ci:fix",
+    "ci:check": "turbo run ci:check",
+    "ci:check:fix": "turbo run ci:check:fix",
+    "ci:format": "turbo run ci:format",
+    "ci:format:fix": "turbo run ci:format:fix",
+    "ci:imports:check": "turbo run ci:imports:check",
+    "ci:imports:fix": "turbo run ci:imports:fix",
+    "ci:lint": "turbo run ci:lint",
+    "ci:lint:fix": "turbo run ci:lint:fix",
+    "dev": "bun run docker:dev && turbo run dev",
+    "docker:dev": "docker compose -f docker-compose.dev.yml up -d --build",
+    "turbo:update": "bunx --bun @turbo/codemod@latest update"
+  },
+  "dependencies": {
+    "turbo": "^2.5.6"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.2.4",
+    "@typescript/native-preview": "^7.0.0-dev.20251119.1",
+    "cpx2": "^8.0.0",
+    "cross-env": "^10.0.0"
+  },
+  "packageManager": "bun@1.2.22",
+  "trustedDependencies": [
+    "@biomejs/biome"
+  ]
 }

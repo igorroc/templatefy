@@ -1,25 +1,25 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.2.4/schema.json",
-	"root": false,
-	"extends": "//",
-	"files": {
-		"includes": ["**", "!**/.turbo", "!**/public", "!**/dist", "!**/drizzle/meta"],
-		"ignoreUnknown": true
-	},
-	"linter": {
-		"enabled": true,
-		"rules": {
-			"recommended": true,
-			"suspicious": {
-				"noExplicitAny": "off"
-			},
-			"correctness": {
-				"useImportExtensions": "error"
-			},
-			"performance": {
-				"noAccumulatingSpread": "warn"
-			}
-		},
-		"includes": ["src/*", "scripts/*"]
-	}
+  "$schema": "https://biomejs.dev/schemas/2.2.4/schema.json",
+  "root": false,
+  "extends": "//",
+  "files": {
+    "includes": ["**", "!**/.turbo", "!**/public", "!**/dist", "!**/drizzle/meta"],
+    "ignoreUnknown": true
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true,
+      "suspicious": {
+        "noExplicitAny": "off"
+      },
+      "correctness": {
+        "useImportExtensions": "error"
+      },
+      "performance": {
+        "noAccumulatingSpread": "warn"
+      }
+    },
+    "includes": ["src/*", "scripts/*"]
+  }
 }
