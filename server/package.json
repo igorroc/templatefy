@@ -7,8 +7,8 @@
   },
   "module": "src/index.ts",
   "scripts": {
-    "auth:secret": "bunx @better-auth/cli@1.3.34 secret",
     "auth:generate": "bunx @better-auth/cli@1.3.34 generate --config ./src/services/auth/index.ts --output ./src/db/schemas/auth-schema.ts",
+    "auth:secret": "bunx @better-auth/cli@1.3.34 secret",
     "build": "bun run db:generate && bun run build:compile && bun run build:copy",
     "build:compile": "bun build --compile --target bun --outfile dist/server src/index.ts",
     "build:copy": "bun --bun ../scripts/build/copy.ts server",
