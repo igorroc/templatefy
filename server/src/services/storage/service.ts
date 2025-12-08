@@ -14,7 +14,7 @@ export class StorageService {
 	private readonly bucket: string;
 
 	constructor(bucket?: string) {
-		this.bucket = bucket ?? env.S3_BUCKET;
+		this.bucket = bucket ?? env.AWS_S3_BUCKET;
 	}
 
 	async uploadFile(file: File, prefix: string): Promise<string | null> {
