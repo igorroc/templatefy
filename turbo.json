@@ -1,43 +1,46 @@
 {
-	"$schema": "https://turbo.build/schema.json",
-	"tasks": {
-		"dev": {
-			"cache": false,
-			"persistent": true
-		},
-		"@templatefy/client#build": {},
-		"@templatefy/admin#build": {
-			"dependsOn": ["@templatefy/client#build"]
-		},
-		"@templatefy/server#build": {
-			"dependsOn": ["@templatefy/admin#build"]
-		},
-		"ci": {
-			"dependsOn": ["^ci"]
-		},
-		"format": {
-			"dependsOn": ["^format"]
-		},
-		"format:write": {
-			"dependsOn": ["^format:write"]
-		},
-		"lint": {
-			"dependsOn": ["^lint"]
-		},
-		"lint:write": {
-			"dependsOn": ["^lint:write"]
-		},
-		"check": {
-			"dependsOn": ["^check"]
-		},
-		"check:write": {
-			"dependsOn": ["^check:write"]
-		},
-		"fix": {
-			"dependsOn": ["^fix"]
-		},
-		"fix:unsafe": {
-			"dependsOn": ["^fix:unsafe"]
-		}
-	}
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "@templatefy/client#build": {},
+    "@templatefy/admin#build": {
+      "dependsOn": ["@templatefy/client#build"]
+    },
+    "@templatefy/server#build": {
+      "dependsOn": ["@templatefy/admin#build"]
+    },
+    "ci": {
+      "dependsOn": ["^ci"]
+    },
+    "ci:fix": {
+      "dependsOn": ["^ci:fix"]
+    },
+    "ci:check": {
+      "dependsOn": ["^ci:check"]
+    },
+    "ci:check:fix": {
+      "dependsOn": ["^ci:check:fix"]
+    },
+    "ci:format": {
+      "dependsOn": ["^ci:format"]
+    },
+    "ci:format:fix": {
+      "dependsOn": ["^ci:format:fix"]
+    },
+    "ci:imports:check": {
+      "dependsOn": ["^ci:imports:check"]
+    },
+    "ci:imports:fix": {
+      "dependsOn": ["^ci:imports:fix"]
+    },
+    "ci:lint": {
+      "dependsOn": ["^ci:lint"]
+    },
+    "ci:lint:fix": {
+      "dependsOn": ["^ci:lint:fix"]
+    }
+  }
 }
